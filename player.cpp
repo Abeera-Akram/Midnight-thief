@@ -12,7 +12,7 @@ bool canMoveTo(char map[ROWS][26], int nextRow, int nextCol) {
     if (nextRow < 0 || nextRow >= ROWS || nextCol < 0 || nextCol >= COLS)
         return false;
 
-    if (map[nextRow][nextCol] == '#')
+    if (map[nextRow][nextCol] == '#'|| map[nextRow][nextCol] == 'W')
         return false;
 
     return true;
