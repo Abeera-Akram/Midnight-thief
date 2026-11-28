@@ -1,6 +1,7 @@
 #include "game.h"
 
-void initPlayer(Player& p, int startRow, int startCol) {
+void initPlayer(Player& p, int startRow, int startCol)
+{
     p.row = startRow;
     p.col = startCol;
     p.score = 0;
@@ -8,17 +9,21 @@ void initPlayer(Player& p, int startRow, int startCol) {
     p.direction = 'D';
 }
 
-bool canMoveTo(char map[ROWS][26], int nextRow, int nextCol) {
+bool canMoveTo(char map[ROWS][26], int nextRow, int nextCol) 
+{
     if (nextRow < 0 || nextRow >= ROWS || nextCol < 0 || nextCol >= COLS)
+    {
         return false;
-
-    if (map[nextRow][nextCol] == '#'|| map[nextRow][nextCol] == 'W')
+    }
+    if (map[nextRow][nextCol] == '#' || map[nextRow][nextCol] == 'W')
+    {
         return false;
-
+    }
     return true;
 }
 
-void movePlayer(Player& p, char map[ROWS][26], sf::Clock& moveClock) {
+void movePlayer(Player& p, char map[ROWS][26], sf::Clock& moveClock)
+{
     if (moveClock.getElapsedTime().asSeconds() < 0.14f)
         return;
 
@@ -26,28 +31,33 @@ void movePlayer(Player& p, char map[ROWS][26], sf::Clock& moveClock) {
     int nextCol = p.col;
     bool keyPressed = false;
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) 
+    {
         nextRow--;
         p.direction = 'U';
         keyPressed = true;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) 
+    {
         nextRow++;
         p.direction = 'D';
         keyPressed = true;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+    {
         nextCol--;
         p.direction = 'L';
         keyPressed = true;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) {
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+    {
         nextCol++;
         p.direction = 'R';
         keyPressed = true;
     }
 
-    if (keyPressed) {
+    if (keyPressed)
+    {
         if (canMoveTo(map, nextRow, nextCol)) {
             p.row = nextRow;
             p.col = nextCol;
@@ -56,7 +66,8 @@ void movePlayer(Player& p, char map[ROWS][26], sf::Clock& moveClock) {
     }
 }
 
-void drawPlayer(sf::RenderWindow& window, Player p) {
+void drawPlayer(sf::RenderWindow& window, Player p)
+{
     float baseX = static_cast<float>(p.col * TILE_SIZE);
     float baseY = static_cast<float>(p.row * TILE_SIZE);
 
