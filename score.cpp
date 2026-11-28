@@ -40,7 +40,7 @@ void drawText(sf::RenderWindow& w, sf::Font& f, string str, unsigned int size,
 void resetGame(Player& thief, collectible item[3], Guard& guard) {
     score = 0;
     hasTreasure = false;
-    initPlayer(thief, 5, 21);
+    initPlayer(thief, 6.5, 4);
 
     item[0].collected = false;
     item[1].collected = false;
@@ -65,7 +65,7 @@ int main() {
     int selected = 0;
 
     Player thief;
-    initPlayer(thief, 5, 21);
+    initPlayer(thief, 5, 20);
     sf::Clock moveClock;
 
     collectible item[3];
