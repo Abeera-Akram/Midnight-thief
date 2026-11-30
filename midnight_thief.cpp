@@ -5,7 +5,7 @@ float rightboundary = 760;
 float downboundary = 550;
 float topboundary = 220;
 
-char house[ROWS][26] = 
+char house[20][26] = 
 {
     "GGGGGGGGGGGGGGGGGGGGGGGGG",
     "GGGGGGGGGGGGGGGGGGGGGGGGG",
@@ -39,8 +39,8 @@ void drawMap(RenderWindow& window)
         for (int col = 0; col < COLS; col++) 
         {
             char current_Tile = house[row][col];
-            float x = static_cast<float>(col * TILE_SIZE);
-            float y = static_cast<float>(row * TILE_SIZE);
+            float x = float(col * TILE_SIZE);
+            float y = float(row * TILE_SIZE);
             tile.setPosition({ x, y });
 
             if (current_Tile == 'G')
